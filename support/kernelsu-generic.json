@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "generic": [
+    {
+      "flavor": "kernelsu",
+      "kmis": [
+        "android12-5.10"
+      ],
+      "daemon": {
+        "url": "https://raw.githubusercontent.com/xiaomo-666/rmg-ksu332-payload/main/kernelsu/ksud-generic-kdp",
+        "size": 3991448,
+        "sha256": "2ba113879da9b0c9c93921db351770f07519bd51f15a09b4db4887a7c42f8764",
+        "version": "3.3.2"
+      }
+    }
+  ]
+}
