@@ -1,36 +1,32 @@
 # Root My Galaxy Next — KernelSU 3.3.2 generic payload source
 
-This is a minimal Root My Galaxy Next **payload source** for SM-X800 (Galaxy Tab S8+)
-running kernel `5.10.252-android12-9-2810866-abX800ZCSBEZK3`.
+This is a payload source for SM-X800 (Galaxy Tab S8+) on kernel
+`5.10.252-android12-9-2810866-abX800ZCSBEZK3`.
 
 ## What it serves
 
-- KernelSU **v3.3.2** (kernel UAPI 7) for KMI `android12-5.10`.
-- The daemon is the 3.3.2 Samsung KDP/RKP/DEFEX build from
-  `cicoperfetto32-ux/Root-My-Galaxy-Payloads` PR #30
-  (`kernelsu/ksud-A536EXXSNGZG3-kdp`, rebuilt by that PR's CI from upstream
-  KernelSU v3.3.2 plus `KernelSU-v3.3.2-samsung-kdp-rkp-defex.patch`).
-- It is published as a **generic** daemon because it embeds the
-  `android12-5.10_kernelsu.ko` module; `ksud` rewrites the module vermagic to
-  the running kernel at late-load time, which is what the generic tier is for.
+- KernelSU **v3.3.2** (version code **32767**, kernel UAPI **7**).
+- A **generic** daemon carrying `android12-5.10_kernelsu.ko`.
+- The module is the **no-patch-text** Samsung KDP/RKP/DEFEX build from the
+  `ksu-build.yml` workflow, built against DDK 5.10.252 (same 5.10.252 kernel
+  version as the device). `ksud` rewrites the module vermagic to the running
+  kernel release before `init_module`.
+- Samsung patch: `kernelsu/patches/KernelSU-v3.3.2-samsung-kdp-rkp-defex.patch`.
 
-## How to use
+## Feed
 
-1. Push this directory to a public GitHub repository (branch `main`).
-2. In Root My Galaxy Next: **Settings → Payload Management → Payload Sources**.
-3. Add `xiaomo-666/rmg-ksu332-payload` (branch `main`).
-4. Disable the two default sources, or at least make sure this source is read
-   first, so the 3.3.2 generic row is the one selected.
-5. Open the payload sheet → **Dirty Frag** → **KernelSU / Generic**. The row
-   should say KernelSU 3.3.2 and cover `android12-5.10`.
-6. Run it. The app will offer/install KernelSU **v3.3.2** manager
-   (`KernelSU_v3.3.2_32767-release.apk`) before loading the kernel module.
-7. After root, open KernelSU Manager. It should show **Working / 3.3.2** and
-   UAPI **7**.
+`support/kernelsu-generic.json` points at
+`kernelsu/ksud-generic-kdp`, size 3989016,
+sha256 `d1d91e98ce8dcb82c75c1c1945c8893161aa77d8f134515a7fd3b7f1047a16bf`.
 
-## Provenance
+The build run is `xiaomo-666/rmg-ksu332-payload` Actions run 51969870085.
+The no-patch-text module artifact from that run is 485704 bytes,
+sha256 `4f1433125187d1f69d75ab87825b43868c3538f9af99d05cdc4e8f14d7196ce2`,
+vermagic `5.10.252-dirty`.
 
-- Upstream KernelSU tag: `v3.3.2` (`fdd2012b...`).
-- Samsung patch: PR #30, `kernelsu/patches/KernelSU-v3.3.2-samsung-kdp-rkp-defex.patch`.
-- Daemon binary: PR #30's CI-built `kernelsu/ksud-A536EXXSNGZG3-kdp`.
-- SHA-256 and size are in `support/kernelsu-generic.json`.
+## Use
+
+In Root My Galaxy Next: **Settings → Payload Management → Payload Sources**,
+add `xiaomo-666/rmg-ksu332-payload` (branch `main`), disable the default
+sources, then use **DirtyFrag → KernelSU · Generic payload** after a clean
+boot. The manager to install is KernelSU **v3.3.2 / 32767**.

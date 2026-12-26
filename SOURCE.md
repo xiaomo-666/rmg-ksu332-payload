@@ -1,16 +1,17 @@
 # Source and verification
 
 - KernelSU upstream tag: `v3.3.2` (commit `fdd2012b8118...`), UAPI version 7.
-- Samsung KDP/RKP/DEFEX patch: `kernelsu/patches/KernelSU-v3.3.2-samsung-kdp-rkp-defex.patch`
-  from `rushiranpise/Root-My-Galaxy-Payloads` PR #30
-  (`cicoperfetto32-ux/Root-My-Galaxy-Payloads` branch `main`).
-- Daemon: `kernelsu/ksud-generic-kdp` = PR #30's CI-built
-  `kernelsu/ksud-A536EXXSNGZG3-kdp`, which embeds the 3.3.2
-  `android12-5.10_kernelsu.ko` (Samsung no-patch-text build).
-- The daemon reports KernelSU 3.3.2 (32767) and UAPI 7; its asset table
-  contains exactly `android12-5.10_kernelsu.ko`.
-- SHA-256: see `support/kernelsu-generic.json`.
-
-The module's vermagic is for the A536E build; the generic tier's `ksud`
-rewrites it to the running kernel's vermagic before `init_module`, which is
-why this single-KMI daemon can be served as a generic payload for SM-X800.
+- Samsung KDP/RKP/DEFEX patch: `kernelsu/patches/KernelSU-v3.3.2-samsung-kdp-rkp-defex.patch`.
+- Daemon: `kernelsu/ksud-generic-kdp`, built by `.github/workflows/ksu-build.yml`
+  `generic-ksud` job with `generic_kmis=["android12-5.10"]`, from the
+  **no-patch-text** module built by the `module` job.
+- Module artifact from build run 51969870085: `kernelsu-v3.3.2-android12-5.10-no-patch-text`,
+  485704 bytes, sha256 `4f1433125187d1f69d75ab87825b43868c3538f9af99d05cdc4e8f14d7196ce2`,
+  vermagic `5.10.252-dirty`, contains
+  `patch_text disabled for this Samsung target`.
+- Daemon: 3989016 bytes,
+  sha256 `d1d91e98ce8dcb82c75c1c1945c8893161aa77d8f134515a7fd3b7f1047a16bf`,
+  strings `3.3.2 (uapi: 7)`, `32767`, `android12-5.10_kernelsu.ko`.
+- The module was built against DDK 5.10.252, the same 5.10.252 kernel version
+  as the SM-X800 device. The generic loader rewrites vermagic to the device's
+  `5.10.252-android12-9-2810866-abX800ZCSBEZK3` release.
