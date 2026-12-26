@@ -1048,6 +1048,12 @@ jobs:
           mkdir -p KernelSU/userspace/ksud/bin/aarch64
           for kmi in $kmis; do
             src="/tmp/generic/kernelsu-${{ env.KSU_REF }}-${kmi}-no-patch-text/kernelsu.ko"
+            # actions/download-artifact v7 flattens a single matched artifact into
+            # the download directory instead of keeping its artifact-name directory.
+            # Accept that layout for a one-KMI run; the KMI is checked by generic_daemon.py.
+            if [ ! -s "$src" ] && [ -s "/tmp/generic/kernelsu.ko" ] && [ "$(echo "$kmis" | wc -w)" -eq 1 ]; then
+              src="/tmp/generic/kernelsu.ko"
+            fi
             if [ ! -s "$src" ]; then
               echo "::error::the module job built no no-patch-text module for $kmi"
               ls -1 /tmp/generic || true
